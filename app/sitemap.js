@@ -25,6 +25,18 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/games`,
+      lastModified: lastContentUpdate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...["2048", "snake", "tic-tac-toe", "flappy"].map((slug) => ({
+      url: `${baseUrl}/games/${slug}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })),
     ...blogPages,
   ];
 }

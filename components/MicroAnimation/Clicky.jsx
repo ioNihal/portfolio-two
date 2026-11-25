@@ -52,7 +52,7 @@ export function CoffeeSip({ className = "text-foreground" }) {
             oscillator.frequency.setValueAtTime(note.frequency, start);
             oscillator.frequency.exponentialRampToValueAtTime(note.endFrequency, start + duration);
             gain.gain.setValueAtTime(0.0001, start);
-            gain.gain.exponentialRampToValueAtTime(refill ? 0.022 : 0.016, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(refill ? 0.06 : 0.045, start + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
             oscillator.connect(gain).connect(context.destination);
             oscillator.start(start);

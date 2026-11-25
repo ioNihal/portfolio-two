@@ -66,7 +66,7 @@ export function ContactCat({ mood = "idle", className = "" }) {
                 oscillator.frequency.setValueAtTime(note.frequency, start);
                 oscillator.frequency.exponentialRampToValueAtTime(note.endFrequency, start + 0.16);
                 gain.gain.setValueAtTime(0.0001, start);
-                gain.gain.exponentialRampToValueAtTime(0.025, start + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.065, start + 0.02);
                 gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
                 oscillator.connect(gain).connect(context.destination);
                 oscillator.start(start);

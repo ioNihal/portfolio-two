@@ -67,20 +67,20 @@ export default function PettableCat({ className = "" }) {
         source.loop = true;
         filter.type = "lowpass";
         filter.frequency.value = 600;
-        purrGain.gain.value = 0.04;
+        purrGain.gain.value = 0.16;
         pulse.type = "sine";
         pulse.frequency.value = 26;
         pulseDepth.gain.value = 0.025;
         envelope.gain.setValueAtTime(0.0001, start);
-        envelope.gain.exponentialRampToValueAtTime(0.12, start + 0.05);
-        envelope.gain.setValueAtTime(0.12, start + duration - 0.1);
+        envelope.gain.exponentialRampToValueAtTime(0.22, start + 0.05);
+        envelope.gain.setValueAtTime(0.22, start + duration - 0.1);
         envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
         chirp.type = "sine";
         chirp.frequency.setValueAtTime(520 + Math.random() * 80, start);
         chirp.frequency.exponentialRampToValueAtTime(900 + Math.random() * 100, start + 0.1);
         chirp.frequency.exponentialRampToValueAtTime(680, start + 0.28);
         chirpGain.gain.setValueAtTime(0.0001, start);
-        chirpGain.gain.exponentialRampToValueAtTime(0.035, start + 0.025);
+        chirpGain.gain.exponentialRampToValueAtTime(0.075, start + 0.025);
         chirpGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
 
         source.connect(filter).connect(purrGain).connect(envelope).connect(context.destination);
