@@ -31,4 +31,12 @@ export const experiments = [
     input: "accelerate / adjust / collide",
     aiGenerated: true,
   },
+  {
+    slug: "v6-engine",
+    number: "05",
+    title: "V6 Engine",
+    description: "Watch a V6 engine cycle through its firing order. Adjust playback speed and opt in to a synthesized engine loop with combustion hits that follow the RPM.",
+    input: "play / pause / adjust speed / sound",
+    aiGenerated: true,
+  },
 ];
