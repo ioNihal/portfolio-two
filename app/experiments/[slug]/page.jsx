@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import ExperimentDetail from "@/components/Experiments/ExperimentDetail";
+import ParticleColliderCanvas from "@/components/Experiments/ParticleCollider/ParticleColliderCanvas";
 import ProceduralTowerCanvas from "@/components/Experiments/ProceduralTowerCanvas";
 import StarryNightCanvas from "@/components/Experiments/StarryNightCanvas";
 import UnreasonableZooCanvas from "@/components/Experiments/UnreasonableZooCanvas";
@@ -9,6 +10,7 @@ const experimentCanvases = {
   "starry-night": StarryNightCanvas,
   "procedural-tower": ProceduralTowerCanvas,
   "unreasonable-zoo": UnreasonableZooCanvas,
+  "particle-collider": ParticleColliderCanvas,
 };
 
 export function generateStaticParams() {

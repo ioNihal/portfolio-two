@@ -23,4 +23,12 @@ export const experiments = [
     input: "type / move / mutate / voice",
     aiGenerated: true,
   },
+  {
+    slug: "particle-collider",
+    number: "04",
+    title: "Tiny Particle Collider",
+    description: "Accelerate counter-rotating beams, choose their collision energy, and fire an event to watch simulated particles scatter through a detector.",
+    input: "accelerate / adjust / collide",
+    aiGenerated: true,
+  },
 ];
