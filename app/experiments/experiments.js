@@ -15,4 +15,12 @@ export const experiments = [
     source: "https://github.com/ioNihal/procedural-tower-canvas",
     input: "move / tap",
   },
+  {
+    slug: "unreasonable-zoo",
+    number: "03",
+    title: "The Unreasonable Zoo",
+    description: "A new word grows a cute, seed-shaped creature. Mutations make it stranger, with a seed-shaped transformation sound and an opt-in looping voice.",
+    input: "type / move / mutate / voice",
+    aiGenerated: true,
+  },
 ];

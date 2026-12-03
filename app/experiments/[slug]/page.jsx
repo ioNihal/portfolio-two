@@ -2,11 +2,13 @@ import { notFound } from "next/navigation";
 import ExperimentDetail from "@/components/Experiments/ExperimentDetail";
 import ProceduralTowerCanvas from "@/components/Experiments/ProceduralTowerCanvas";
 import StarryNightCanvas from "@/components/Experiments/StarryNightCanvas";
+import UnreasonableZooCanvas from "@/components/Experiments/UnreasonableZooCanvas";
 import { experiments } from "../experiments";
 
 const experimentCanvases = {
   "starry-night": StarryNightCanvas,
   "procedural-tower": ProceduralTowerCanvas,
+  "unreasonable-zoo": UnreasonableZooCanvas,
 };
 
 export function generateStaticParams() {
@@ -36,7 +38,7 @@ export default async function ExperimentPage({ params }) {
   if (!experiment || !Canvas) notFound();
 
   return (
-    <ExperimentDetail experiment={experiment}>
+    <ExperimentDetail experiment={experiment} total={experiments.length}>
       <Canvas />
     </ExperimentDetail>
   );

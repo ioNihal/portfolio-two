@@ -42,6 +42,9 @@ export default function ExperimentsPage() {
                     {experiment.title} <span className="text-accent">↗</span>
                   </Link>
                 </h2>
+                {experiment.aiGenerated && (
+                  <p className="mt-2 font-mono text-[11px] text-accent">AI-generated</p>
+                )}
                 <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted sm:text-base">
                   {experiment.description}
                 </p>

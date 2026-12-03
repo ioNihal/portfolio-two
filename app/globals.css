@@ -382,3 +382,15 @@ img,
 .tap-bob {
   animation: tap-bob 0.8s ease-in-out infinite;
 }
+
+@keyframes heartbeat-scroll {
+  to {
+    transform: translateX(calc(0% - var(--scroll-distance)));
+  }
+}
+
+.heartbeat-trace {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: heartbeat-scroll var(--beat-duration) linear infinite;
+}
