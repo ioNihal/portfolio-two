@@ -18,7 +18,7 @@ export default function ThemeToggle() {
     <button
       onClick={() => setTheme(next)}
       aria-label={`Theme: ${current}. Switch to ${next}.`}
-      className={`fixed right-6 top-6 z-50 cursor-pointer font-mono text-xs text-muted underline-offset-4 transition-colors hover:text-accent hover:underline focus-visible:underline ${mounted ? "" : "invisible"
+      className={`fixed right-4 top-4 z-50 cursor-pointer whitespace-nowrap border border-border-main bg-background px-2.5 py-1.5 font-mono text-xs text-muted shadow-sm transition-colors hover:border-accent hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:right-6 sm:top-6 ${mounted ? "" : "invisible"
         }`}
     >
       {current}
