@@ -1,4 +1,5 @@
 import { getSlugs } from "@/lib/blog";
+import { experiments } from "@/app/experiments/experiments";
 
 export default function sitemap() {
   const baseUrl = "https://www.nihalu.com";
@@ -31,6 +32,18 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/experiments`,
+      lastModified: lastContentUpdate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...experiments.map(({ slug }) => ({
+      url: `${baseUrl}/experiments/${slug}`,
+      lastModified: lastContentUpdate,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })),
     ...["2048", "snake", "tic-tac-toe", "flappy"].map((slug) => ({
       url: `${baseUrl}/games/${slug}`,
       lastModified: lastContentUpdate,

@@ -38,6 +38,9 @@ export default function FooterSection() {
             <Link href="/games" prefetch={false} className={link}>
               games
             </Link>
+            <Link href="/experiments" prefetch={false} className={link}>
+              experiments
+            </Link>
           </nav>
         </div>
 
