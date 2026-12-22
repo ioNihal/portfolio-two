@@ -16,7 +16,6 @@ export default function GameFrame({ title, description, instructions, bgm, child
           ← games
         </Link>
         <header className="mt-10 max-w-2xl">
-          <p className="font-mono text-xs text-accent">small experiment</p>
           <h1 className="mt-3 font-serif text-5xl leading-[1.05] text-balance sm:text-7xl">{title}</h1>
           <p className="mt-4 font-serif text-xl leading-snug text-foreground/80 sm:text-2xl">{description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">

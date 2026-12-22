@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Games · Nihal K",
-  description: "A small collection of browser games and interaction experiments.",
+  description: "A small collection of browser games.",
   alternates: { canonical: "https://www.nihalu.com/games" },
 };
 

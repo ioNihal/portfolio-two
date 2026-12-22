@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import FooterSection from "@/components/FooterSection/FooterSection";
 import { ThemeProvider } from "@/components/theme-provider";
 import ThemeToggle from "@/components/ThemeToggle";
+import CRTProvider from "@/components/CRTProvider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 // import { WebVitals } from "./components/web-vitals";
 
@@ -121,12 +122,14 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${anton.variable} ${microma.variable} ${spaceMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <ThemeToggle />
-          <JsonLd />
-          {/* <WebVitals /> */}
-          {children}
-          <FooterSection />
-          <GoogleAnalytics gaId="G-44W01T0085" />
+          <CRTProvider>
+            <ThemeToggle />
+            <JsonLd />
+            {/* <WebVitals /> */}
+            {children}
+            <FooterSection />
+            <GoogleAnalytics gaId="G-44W01T0085" />
+          </CRTProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PixelHeart } from "../MicroAnimation/Retro";
+import CRTToggle from "../CRTToggle";
 
 const pages = ["home", "skills", "projects", "experience", "about", "contact"];
 
@@ -57,7 +58,10 @@ export default function FooterSection() {
           </ul>
         </div>
 
-        <p className="pt-8 text-xs text-subtle">ioNihal © {year} &middot; <span className="inline-flex items-center gap-2">made with <PixelHeart /></span></p>
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-xs text-subtle">
+          <p>ioNihal © {year} &middot; <span className="inline-flex items-center gap-2">made with <PixelHeart /></span></p>
+          <CRTToggle />
+        </div>
       </div>
     </footer >
   );

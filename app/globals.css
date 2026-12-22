@@ -70,6 +70,148 @@ body {
   color: var(--foreground);
 }
 
+.crt-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.crt-content {
+  min-height: 100vh;
+  transform-origin: center;
+}
+
+.crt-content.crt-enabled {
+  filter: url("#crt-warp");
+}
+
+.crt-glass {
+  --grain-1: none;
+  --grain-2: none;
+  --grain-3: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0,
+      rgba(255, 255, 255, 0.025) 1px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 3px
+    ),
+    radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.38) 100%);
+  transition: opacity 160ms ease;
+}
+
+html.crt,
+html.crt body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.crt body {
+  background: #111;
+}
+
+html.crt .crt-content {
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100vw - 32px), calc((100vh - 32px) * 4 / 3));
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translate(-50%, -50%);
+  background: var(--background);
+  border-radius: 2.5% / 4%;
+  scrollbar-width: none;
+}
+
+html.crt .crt-content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html.crt .crt-glass {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100vw - 32px), calc((100vh - 32px) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  border-radius: 2.5% / 4%;
+  box-shadow:
+    0 0 0 10px #090909,
+    0 0 0 12px #2a2a2a,
+    0 24px 70px rgba(0, 0, 0, 0.85);
+  isolation: isolate;
+}
+
+html.crt .crt-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image: var(--grain-1);
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+  animation: crt-static 180ms steps(1, end) infinite;
+}
+
+html.crt .crt-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 46%,
+    rgba(255, 255, 255, 0.16) 49%,
+    transparent 52%
+  );
+  background-size: 100% 31%;
+  mix-blend-mode: overlay;
+  animation: crt-roll 4.8s linear infinite;
+}
+
+@keyframes crt-static {
+  0% {
+    background-image: var(--grain-1);
+    transform: translate(0, 0);
+  }
+  33% {
+    background-image: var(--grain-2);
+    transform: translate(-3px, 2px);
+  }
+  66% {
+    background-image: var(--grain-3);
+    transform: translate(2px, -3px);
+  }
+  100% {
+    background-image: var(--grain-1);
+    transform: translate(1px, 1px);
+  }
+}
+
+@keyframes crt-roll {
+  from {
+    background-position: 0 -100%;
+  }
+  to {
+    background-position: 0 100%;
+  }
+}
+
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
